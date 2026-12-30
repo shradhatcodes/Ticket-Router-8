@@ -1,0 +1,29 @@
+
+stages:
+  preprocess:
+    cmd: python src/preprocess.py
+    deps:
+      - src/preprocess.py
+      - data/raw/tickets.csv
+    params:
+      - preprocess.test_size
+      - preprocess.random_state
+    outs:
+      - data/processed/train.csv
+      - data/processed/test.csv
+
+  train:
+    cmd: python src/train.py
+    deps:
+      - src/train.py
+      - data/processed/train.csv
+      - data/processed/test.csv
+    params:
+      - train.algorithm
+      - train.max_features
+      - train.ngram_min
+      - train.ngram_max
+      - train.regularization_C
+      - train.max_iter
+    outs:
+      - models/ticket_router_model.pkl
